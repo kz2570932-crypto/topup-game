@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Admin Panel</title>
+<style>
+body{font-family:Arial;background:#000;color:white;padding:20px;}
+.card{background:#111;padding:15px;border-radius:10px;margin-bottom:10px;}
+</style>
+</head>
+<body>
+
+<h2>Admin Panel</h2>
+<div id="list"></div>
+
+<script>
+let data=JSON.parse(localStorage.getItem("pesanan")||"[]");
+let html="";
+data.forEach((d,i)=>{
+ html+=`
+ <div class="card">
+ User: ${d.user}<br>
+ Game: ${d.game}<br>
+ ID: ${d.id} (${d.server})<br>
+ Harga: Rp ${d.harga}<br>
+ Status: ${d.status}
+ </div>`;
+});
+list.innerHTML=html;
+</script>
+
+</body>
+</html><!DOCTYPE html>
+<html>
+<head>
+<title>Top Up Game</title>
+<style>
+body{
+ background:url('background.jpg') center/cover fixed;
+ color:white;
+ font-family:Arial;
+}
+.overlay{background:rgba(0,0,0,.8);min-height:100vh;padding:20px;}
+.card{
+ background:#111;
+ padding:20px;
+ border-radius:12px;
+ max-width:400px;
+ margin:auto;
+}
+input,select,button{
+ width:100%;
+ padding:10px;
+ margin-top:10px;
+ border-radius:8px;
+ border:none;
+}
+button{background:#00ffcc;font-weight:bold;}
+</style>
+</head>
+<body>
+
+<div class="overlay">
+<div class="card">
+<h3>Top Up Game</h3>
+
+<select id="game">
+<option>Mobile Legends</option>
+<option>Free Fire</option>
+</select>
+
+<input id="idgame" placeholder="ID Game">
+<input id="server" placeholder="Server">
+
+<select id="paket">
+<option value="18000">Paket 1 - Rp18.000</option>
+<option value="36000">Paket 2 - Rp36.000</option>
+</select>
+
+<h4>Pembayaran QRIS</h4>
+<img src="qris.png" width="100%">
+
+<button onclick="pesan()">Saya Sudah Bayar</button>
+</div>
+</div>
+
+<script>
+function pesan(){
+ let data={
+  user:localStorage.getItem("user"),
+  game:game.value,
+  id:idgame.value,
+  server:server.value,
+  harga:paket.value,
+  status:"Menunggu Verifikasi"
+ }
+
+ let db=JSON.parse(localStorage.getItem("pesanan")||"[]");
+ db.push(data);
+ localStorage.setItem("pesanan",JSON.stringify(db));
+
+ alert("Pesanan berhasil dikirim!");
+}
+</script>
+
+</body>
+</html><!DOCTYPE html>
+<html>
+<head>
+<title>Login</title>
+<style>
+body{
+ background:#000;
+ color:#fff;
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ height:100vh;
+ font-family:Arial;
+}
+.box{
+ background:#111;
+ padding:20px;
+ border-radius:10px;
+ width:300px;
+}
+input,button{
+ width:100%;
+ padding:10px;
+ margin-top:10px;
+ border-radius:6px;
+ border:none;
+}
+button{background:#00ffcc;font-weight:bold;}
+</style>
+</head>
+<body>
+
+<div class="box">
+<h3>Login</h3>
+<input id="user" placeholder="Username">
+<input id="pass" type="password" placeholder="Password">
+<button onclick="login()">Login</button>
+</div>
+
+<script>
+function login(){
+ let u=user.value;
+ let p=pass.value;
+
+ if(u=="admin" && p=="admin123"){
+   location="admin.html";
+ }else{
+   localStorage.setItem("user",u);
+   location="order.html";
+ }
+}
+</script>
+
+</body>
+</html><!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Top Up Game Termurah</title>
+
+<style>
+body{
+    margin:0;
+    font-family:Arial, Helvetica, sans-serif;
+    background:url('background.jpg') no-repeat center center fixed;
+    background-size:cover;
+    color:white;
+}
+.overlay{
+    background:rgba(0,0,0,0.75);
+    min-height:100vh;
+    padding:20px;
+}
+h1{text-align:center;color:#00ffcc;}
+.container{max-width:900px;margin:auto;}
+.card{
+    background:rgba(0,0,0,0.6);
+    backdrop-filter: blur(6px);
+    border-radius:12px;
+    padding:20px;
+    margin-bottom:20px;
+    box-shadow:0 0 15px rgba(0,255,204,0.4);
+}
+label{margin-top:10px;display:block;}
+input,select{
+    width:100%;
+    padding:10px;
+    border-radius:8px;
+    border:none;
+    margin-top:5px;
+}
+.price{
+    font-size:18px;
+    margin-top:10px;
+    color:#ffcc00;
+}
+button{
+    width:100%;
+    padding:12px;
+    border:none;
+    border-radius:8px;
+    background:#00ffcc;
+    font-weight:bold;
+    margin-top:15px;
+    cursor:pointer;
+}
+button:hover{background:#00ccaa;}
+.result{
+    margin-top:15px;
+    background:#111;
+    padding:10px;
+    border-radius:8px;
+}
+footer{text-align:center;color:#aaa;font-size:14px;}
+</style>
+</head>
+
+<body>
+<div class="overlay">
+<h1>TOP UP GAME TERMURAH</h1>
+
+<div class="container">
+
+<div class="card">
+<h3>Top Up Game</h3>
+
+<label>Pilih Game</label>
+<select id="game" onchange="updateHarga()">
+<option value="Mobile Legends">Mobile Legends</option>
+<option value="Free Fire">Free Fire</option>
+<option value="PUBG Mobile">PUBG Mobile</option>
+</select>
+
+<label>ID Game</label>
+<input type="text" id="idgame">
+
+<label>Server</label>
+<input type="text" id="server">
+
+<label>Pilih Paket</label>
+<select id="paket" onchange="updateHarga()">
+<option value="1">Paket 1</option>
+<option value="2">Paket 2</option>
+<option value="3">Paket 3</option>
+</select>
+
+<label>Voucher</label>
+<input type="text" id="voucher" placeholder="KenzzAjah">
+
+<div class="price" id="harga">Harga: Rp 0</div>
+
+<button onclick="pesan()">Pesan Sekarang</button>
+
+<div class="result" id="hasil"></div>
+</div>
+
+<div class="card">
+<h3>Joki Game</h3>
+<p>✔ Joki Rank / Push Tier</p>
+<p>✔ Aman & Terpercaya</p>
+<p><b>Mulai Rp 50.000</b></p>
+<button onclick="joki()">Pesan Joki</button>
+<div class="result" id="hasilJoki"></div>
+</div>
+
+</div>
+
+<footer>© 2026 KenzzAjah Top Up Game</footer>
+</div>
+
+<script>
+function updateHarga(){
+    let game=document.getElementById("game").value;
+    let paket=document.getElementById("paket").value;
+    let harga=0;
+
+    if(game=="Mobile Legends"){
+        harga=paket==1?18000:paket==2?36000:54000;
+    }else if(game=="Free Fire"){
+        harga=paket==1?19000:38000:57000;
+    }else{
+        harga=paket==1?16000:32000:48000;
+    }
+
+    if(document.getElementById("voucher").value=="KenzzAjah"){
+        harga-=5000;
+    }
+
+    document.getElementById("harga").innerText="Harga: Rp "+harga.toLocaleString("id-ID");
+}
+
+function pesan(){
+    let game=document.getElementById("game").value;
+    let id=document.getElementById("idgame").value;
+    let server=document.getElementById("server").value;
+    let harga=document.getElementById("harga").innerText;
+
+    document.getElementById("hasil").innerHTML=
+    `<b>Pesanan Berhasil Dibuat</b><br>
+    Game: ${game}<br>
+    ID: ${id}<br>
+    Server: ${server}<br>
+    ${harga}<br>
+    <small>Silakan lanjut ke pembayaran</small>`;
+}
+
+function joki(){
+    document.getElementById("hasilJoki").innerHTML=
+    `<b>Permintaan Joki Dicatat</b><br>
+    Admin akan memproses pesanan Anda`;
+}
+</script>
+
+</body>
+</html><style>
+body{
+    margin:0;
+    font-family:Arial, Helvetica, sans-serif;
+    background:url('background.jpg') no-repeat center center fixed;
+    background-size:cover;
+    color:white;
+}
+.overlay{
+    background:rgba(0,0,0,0.75);
+    min-height:100vh;
+    padding:20px;
+}
+</style><script>
+let data = JSON.parse(localStorage.getItem("pesanan") || "[]");
+let html = "";
+
+data.forEach((d,i)=>{
+ html += `
+ <div class="card">
+ <b>Pesanan #${i+1}</b><br>
+ User: ${d.user}<br>
+ Game: ${d.game}<br>
+ ID: ${d.id} (${d.server})<br>
+ Harga / Paket: Rp ${d.paket}<br>
+ Jumlah Top Up: ${d.jumlah}<br>
+ <b>Total: Rp ${d.total.toLocaleString("id-ID")}</b><br>
+ Status: ${d.status}
+ </div>`;
+});
+
+document.getElementById("list").innerHTML = html;
+</script><script>
+function hitungTotal(){
+ let harga = parseInt(document.getElementById("paket").value);
+ let jumlah = parseInt(document.getElementById("jumlah").value);
+ let total = harga * jumlah;
+ document.getElementById("total").innerText =
+ "Total: Rp " + total.toLocaleString("id-ID");
+}
+
+hitungTotal();
+
+function pesan(){
+ let harga = parseInt(paket.value);
+ let jumlah = parseInt(jumlah.value);
+ let total = harga * jumlah;
+
+ let data={
+  user: localStorage.getItem("user"),
+  game: game.value,
+  id: idgame.value,
+  server: server.value,
+  paket: harga,
+  jumlah: jumlah,
+  total: total,
+  status: "Menunggu Verifikasi"
+ };
+
+ let db = JSON.parse(localStorage.getItem("pesanan") || "[]");
+ db.push(data);
+ localStorage.setItem("pesanan", JSON.stringify(db));
+
+ alert("Pesanan berhasil dikirim!");
+}
+</script><h4 id="total">Total: Rp 0</h4><input type="number" id="jumlah" placeholder="Mau berapa top up?" value="1" min="1" oninput="hitungTotal()"><script>
+let gameDipilih = localStorage.getItem("gameDipilih");
+if(gameDipilih){
+    document.getElementById("game").value = gameDipilih;
+}
+</script><!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Beranda Top Up Game</title>
+
+<style>
+body{
+    margin:0;
+    font-family:Arial, Helvetica, sans-serif;
+    background:url('background.jpg') no-repeat center center fixed;
+    background-size:cover;
+    color:white;
+}
+.overlay{
+    background:rgba(0,0,0,0.75);
+    min-height:100vh;
+    padding:20px;
+}
+h1{
+    text-align:center;
+    color:#00ffcc;
+    margin-bottom:10px;
+}
+p{text-align:center;color:#ccc;}
+.grid{
+    max-width:1000px;
+    margin:30px auto;
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+    gap:20px;
+}
+.card{
+    background:rgba(0,0,0,0.6);
+    backdrop-filter:blur(6px);
+    border-radius:15px;
+    padding:20px;
+    text-align:center;
+    cursor:pointer;
+    transition:0.3s;
+    box-shadow:0 0 15px rgba(0,255,204,0.3);
+}
+.card:hover{
+    transform:scale(1.07);
+    box-shadow:0 0 25px rgba(0,255,204,0.6);
+}
+.card img{
+    width:100px;
+    height:100px;
+    object-fit:contain;
+}
+.card h3{
+    margin-top:15px;
+    color:#00ffcc;
+}
+footer{
+    text-align:center;
+    color:#aaa;
+    font-size:14px;
+}
+</style>
+</head>
+
+<body>
+<div class="overlay">
+
+<h1>Pilih Game</h1>
+<p>Pilih game yang ingin kamu top up</p>
+
+<div class="grid">
+
+<div class="card" onclick="pilihGame('Mobile Legends')">
+    <img src="https://seeklogo.com/images/M/mobile-legends-logo-6A3B3C36C3-seeklogo.com.png">
+    <h3>Mobile Legends</h3>
+</div>
+
+<div class="card" onclick="pilihGame('Free Fire')">
+    <img src="https://seeklogo.com/images/F/free-fire-logo-4D82A3C9E5-seeklogo.com.png">
+    <h3>Free Fire</h3>
+</div>
+
+<div class="card" onclick="pilihGame('PUBG Mobile')">
+    <img src="https://seeklogo.com/images/P/pubg-mobile-logo-28F7DF23A1-seeklogo.com.png">
+    <h3>PUBG Mobile</h3>
+</div>
+
+<div class="card" onclick="pilihGame('Genshin Impact')">
+    <img src="https://seeklogo.com/images/G/genshin-impact-logo-DF2F60F5C3-seeklogo.com.png">
+    <h3>Genshin Impact</h3>
+</div>
+
+</div>
+
+<footer>© 2026 KenzzAjah Top Up Game</footer>
+
+</div>
+
+<script>
+function pilihGame(game){
+    localStorage.setItem("gameDipilih", game);
+    location = "order.html";
+}
+</script>
+
+</body>
+</html>Username : kenzz
+Password : kenzz123
+Status   : OWNER (FREE)<script>
+function login(){
+ let u = document.getElementById("user").value;
+ let p = document.getElementById("pass").value;
+
+ // ADMIN
+ if(u=="admin" && p=="admin123"){
+   localStorage.setItem("role","admin");
+   location="admin.html";
+   return;
+ }
+
+ // OWNER GRATIS
+ if(u=="kenzz" && p=="kenzz123"){
+   localStorage.setItem("user",u);
+   localStorage.setItem("role","owner");
+   location="order.html";
+   return;
+ }
+
+ // USER BIASA
+ localStorage.setItem("user",u);
+ localStorage.setItem("role","user");
+ location="order.html";
+}
+</script><script>
+let role = localStorage.getItem("role");
+
+document.getElementById("statusUser").innerHTML =
+ role=="owner"
+ ? "👑 Akun OWNER (GRATIS)"
+ : "👤 Akun USER (Berbayar)";
+
+function hitungTotal(){
+ let harga = parseInt(document.getElementById("paket").value);
+ let jumlah = parseInt(document.getElementById("jumlah").value);
+
+ let total = harga * jumlah;
+
+ // OWNER GRATIS
+ if(role=="owner"){
+   total = 0;
+ }
+
+ document.getElementById("total").innerText =
+ "Total: Rp " + total.toLocaleString("id-ID");
+}
+
+hitungTotal();
+
+function pesan(){
+ let harga = parseInt(paket.value);
+ let jumlah = parseInt(document.getElementById("jumlah").value);
+ let total = harga * jumlah;
+
+ if(role=="owner"){
+   total = 0;
+ }
+
+ let data={
+  user: localStorage.getItem("user"),
+  role: role,
+  game: game.value,
+  id: idgame.value,
+  server: server.value,
+  paket: harga,
+  jumlah: jumlah,
+  total: total,
+  status: role=="owner" ? "GRATIS (OWNER)" : "Menunggu Pembayaran"
+ };
+
+ let db = JSON.parse(localStorage.getItem("pesanan") || "[]");
+ db.push(data);
+ localStorage.setItem("pesanan", JSON.stringify(db));
+
+ alert("Pesanan berhasil dibuat!");
+}
+</script><script>
+let gameDipilih = localStorage.getItem("gameDipilih");
+if(gameDipilih){
+    document.getElementById("game").value = gameDipilih;
+}
+</script>{nama:"Nama Game", logo:"URL_LOGO", populer:false}<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KenzzAjah Top Up Game</title>
+
+<style>
+body{
+    margin:0;
+    font-family:Arial, Helvetica, sans-serif;
+    background:url('background.jpg') no-repeat center center fixed;
+    background-size:cover;
+    color:white;
+}
+.overlay{
+    background:rgba(0,0,0,0.8);
+    min-height:100vh;
+    padding:20px;
+}
+header{
+    display:flex;
+    align-items:center;
+    gap:15px;
+    margin-bottom:20px;
+}
+header img{
+    width:60px;
+    height:60px;
+    border-radius:50%;
+}
+header h1{
+    color:#00ffcc;
+    margin:0;
+}
+.search-box{
+    max-width:500px;
+    margin:20px auto;
+}
+.search-box input{
+    width:100%;
+    padding:12px;
+    border-radius:30px;
+    border:none;
+    font-size:16px;
+}
+.section-title{
+    color:#00ffcc;
+    margin-top:30px;
+    margin-bottom:10px;
+}
+.grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+    gap:20px;
+}
+.card{
+    background:rgba(0,0,0,0.6);
+    backdrop-filter:blur(6px);
+    border-radius:16px;
+    padding:20px;
+    text-align:center;
+    cursor:pointer;
+    transition:.3s;
+    box-shadow:0 0 15px rgba(0,255,204,0.25);
+}
+.card:hover{
+    transform:scale(1.08);
+    box-shadow:0 0 25px rgba(0,255,204,0.6);
+}
+.card img{
+    width:90px;
+    height:90px;
+    object-fit:contain;
+}
+.card h3{
+    margin-top:12px;
+    font-size:16px;
+}
+footer{
+    text-align:center;
+    color:#aaa;
+    font-size:14px;
+    margin-top:40px;
+}
+</style>
+</head>
+
+<body>
+<div class="overlay">
+
+<header>
+    <img src="logo.png">
+    <h1>KenzzAjah Top Up</h1>
+</header>
+
+<div class="search-box">
+    <input type="text" id="search" placeholder="Cari game..." onkeyup="cariGame()">
+</div>
+
+<h2 class="section-title">🔥 Game Populer</h2>
+<div class="grid" id="populer">
+    <!-- Game populer -->
+</div>
+
+<h2 class="section-title">🎮 Semua Game</h2>
+<div class="grid" id="semuaGame">
+    <!-- Semua game -->
+</div>
+
+<footer>© 2026 KenzzAjah Top Up Game</footer>
+
+</div>
+
+<script>
+// === DATA GAME (UNLIMITED) ===
+const games = [
+ {nama:"Mobile Legends", logo:"https://seeklogo.com/images/M/mobile-legends-logo-6A3B3C36C3-seeklogo.com.png", populer:true},
+ {nama:"Free Fire", logo:"https://seeklogo.com/images/F/free-fire-logo-4D82A3C9E5-seeklogo.com.png", populer:true},
+ {nama:"PUBG Mobile", logo:"https://seeklogo.com/images/P/pubg-mobile-logo-28F7DF23A1-seeklogo.com.png", populer:true},
+ {nama:"Genshin Impact", logo:"https://seeklogo.com/images/G/genshin-impact-logo-DF2F60F5C3-seeklogo.com.png", populer:true},
+ {nama:"Honkai Star Rail", logo:"https://seeklogo.com/images/H/honkai-star-rail-logo-9B6F61F57B-seeklogo.com.png", populer:false},
+ {nama:"Valorant", logo:"https://seeklogo.com/images/V/valorant-logo-08C7F9C5C1-seeklogo.com.png", populer:false},
+ {nama:"Call of Duty Mobile", logo:"https://seeklogo.com/images/C/call-of-duty-mobile-logo-9C6A8F7F4E-seeklogo.com.png", populer:false}
+];
+
+// === TAMPILKAN GAME ===
+function tampilkanGame(){
+ let populerHTML="", allHTML="";
+ games.forEach(g=>{
+  let card=`
+   <div class="card" onclick="pilihGame('${g.nama}')">
+     <img src="${g.logo}">
+     <h3>${g.nama}</h3>
+   </div>`;
+  if(g.populer) populerHTML+=card;
+  allHTML+=card;
+ });
+ document.getElementById("populer").innerHTML=populerHTML;
+ document.getElementById("semuaGame").innerHTML=allHTML;
+}
+tampilkanGame();
+
+// === SEARCH GAME ===
+function cariGame(){
+ let key=document.getElementById("search").value.toLowerCase();
+ let html="";
+ games.filter(g=>g.nama.toLowerCase().includes(key))
+ .forEach(g=>{
+  html+=`
+  <div class="card" onclick="pilihGame('${g.nama}')">
+    <img src="${g.logo}">
+    <h3>${g.nama}</h3>
+  </div>`;
+ });
+ document.getElementById("semuaGame").innerHTML=html;
+}
+
+// === PILIH GAME ===
+function pilihGame(game){
+ localStorage.setItem("gameDipilih",game);
+ location="order.html";
+}
+</script>
+
+</body>
+</html>
